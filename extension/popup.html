@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustLens</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 8V12L14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>TrustLens</h1>
+      </div>
+      <div class="status-indicator" id="statusIndicator">
+        <span class="pulse"></span>
+        <span id="statusText">Analyzing...</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state">
+        <div class="spinner"></div>
+        <p>Analyzing website security...</p>
+      </div>
+
+      <!-- Analysis Result -->
+      <div id="analysisResult" class="analysis-result hidden">
+        <!-- Risk Score -->
+        <div class="risk-score-container">
+          <div class="risk-score-circle" id="riskScoreCircle">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" class="risk-score-bg"/>
+              <circle cx="50" cy="50" r="45" class="risk-score-fill" id="riskScoreFill"/>
+            </svg>
+            <div class="risk-score-text">
+              <span id="riskScoreValue" class="score-value">0</span>
+              <span class="score-label">Risk Score</span>
+            </div>
+          </div>
+          <div class="risk-level-badge" id="riskLevelBadge">
+            <span id="riskLevelText">LOW</span>
+          </div>
+        </div>
+
+        <!-- URL Info -->
+        <div class="url-info">
+          <p class="url-label">Current Site</p>
+          <p class="url-text" id="currentUrl">Loading...</p>
+        </div>
+
+        <!-- Detection Reasons -->
+        <div class="reasons-section">
+          <h3 class="reasons-title">Detection Details</h3>
+          <ul id="reasonsList" class="reasons-list">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Timestamp -->
+        <div class="footer-info">
+          <p id="analysisTime" class="timestamp">Last checked: Just now</p>
+        </div>
+      </div>
+
+      <!-- Error State -->
+      <div id="errorState" class="error-state hidden">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 8V12M12 16H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>Unable to Analyze</h3>
+        <p id="errorMessage">This page cannot be analyzed</p>
+      </div>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="footer">
+      <button id="refreshBtn" class="btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M21 2V8M21 8H15M21 8L18 5C16.5 3.5 14.5 2.5 12 2.5C6.5 2.5 2 7 2 12.5C2 18 6.5 22.5 12 22.5C17.5 22.5 22 18 22 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Refresh
+      </button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
